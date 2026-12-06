@@ -5,7 +5,6 @@ import { asPoster, fixtureImage, newCanvas } from '../testing/fixture';
 
 const assets = { dancers: fixtureImage() };
 const FOOTER_SIZE = 38;
-const VENUE_SIZE = 58;
 const BASE = 1080;
 
 function drawnSize(doc: FlierDoc, text: string): { size: number; u: number } {
@@ -34,20 +33,20 @@ describe('validateFlierDoc with unbounded line scales', () => {
 });
 
 describe('render with a user-set size', () => {
-  it.each([0.3, 3])('with a footer sizeScale of %p, draws the footer at exactly that multiple of its theme size', (scale) => {
-    const doc = styledDoc('footer', { sizeScale: scale });
+  it.each([0.3, 3])('with a footer sizeScale of %p, draws the footer at exactly that multiple of its unscaled size', (scale) => {
+    const plain = drawnSize(docFor(LayoutId.PictureRight, FormatId.Story), 'with Jimmy & Ismini').size;
 
-    const { size, u } = drawnSize(doc, 'with Jimmy & Ismini');
+    const { size } = drawnSize(styledDoc('footer', { sizeScale: scale }), 'with Jimmy & Ismini');
 
-    expect(size).toBeCloseTo(FOOTER_SIZE * scale * u, 1);
+    expect(size).toBeCloseTo(plain * scale, 1);
   });
 
-  it('with a venue sizeScale of 1.2, draws the venue at 1.2 times its theme size, never smaller', () => {
-    const doc = styledDoc('venue.0', { sizeScale: 1.2 });
+  it('with a venue sizeScale of 1.2, draws the venue at 1.2 times its unscaled fitted size', () => {
+    const plain = drawnSize(docFor(LayoutId.PictureRight, FormatId.Story), 'Bailemos').size;
 
-    const { size, u } = drawnSize(doc, 'Bailemos');
+    const { size } = drawnSize(styledDoc('venue.0', { sizeScale: 1.2 }), 'Bailemos');
 
-    expect(size).toBeCloseTo(VENUE_SIZE * 1.2 * u, 1);
+    expect(size).toBeCloseTo(plain * 1.2, 1);
   });
 });
 

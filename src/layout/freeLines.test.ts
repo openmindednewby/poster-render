@@ -35,14 +35,12 @@ describe('bodyGroups free lines', () => {
     expect(keys.filter((k) => k.startsWith('lines.'))).toEqual(['lines.1']);
   });
 
-  it('with a style on lines.1, draws that line with the styled size', () => {
-    const plain = withLines(['Free parking', 'Bring a friend']);
+  it('with a sizeScale of 2 on lines.1, carries the scale on that line', () => {
     const styled = withLines(['Free parking', 'Bring a friend'], { lineStyles: { 'lines.1': { sizeScale: 2 } } });
-    const sizeOf = (doc: FlierDoc): number => bodyGroups(doc, PALETTES[doc.palette], 1).flatMap((g) => g.lines).find((l) => l.key === 'lines.1')?.size ?? 0;
 
-    const size = sizeOf(styled);
+    const line = bodyGroups(styled, PALETTES[styled.palette], 1).flatMap((g) => g.lines).find((l) => l.key === 'lines.1');
 
-    expect(size).toBeCloseTo(sizeOf(plain) * 2, 5);
+    expect(line?.sizeScale).toBe(2);
   });
 });
 

@@ -23,7 +23,7 @@ export interface FlowLine {
   spaceBelow?: number;
   key?: string;
   widthScale?: number;
-  fixedSize?: boolean;
+  sizeScale?: number;
   tail?: { key: string; at: number };
 }
 
@@ -152,11 +152,11 @@ function placeGroup(m: Measured, at: GroupPlace, out: FlowResult | null): number
   group.lines.forEach((line, i) => {
     const size = sizes[i] ?? 0;
     y += (line.spaceAbove ?? 0) * k;
-    const indent = (indented(line) ? line.size * k * BULLET_INDENT : 0) + iconIndent;
+    const indent = (indented(line) ? line.size * (line.sizeScale ?? 1) * k * BULLET_INDENT : 0) + iconIndent;
     const w = ((m.widths[i] ?? 0) * size) / line.size;
     const x = lineX(line, { col, pad, indent, w });
     const box = { x, y, w, h: size * LINE_HEIGHT };
-    out?.texts.push({ text: line.text, font: '', color: line.color, box, key: line.key, ...(line.fixedSize === true ? { fixed: true } : {}), ...runsOf(line, box, m.cuts?.[i], size / line.size) });
+    out?.texts.push({ text: line.text, font: '', color: line.color, box, key: line.key, ...(line.sizeScale === undefined ? {} : { fixed: true }), ...runsOf(line, box, m.cuts?.[i], size / line.size) });
     if (line.bullet && out) {
       out.bullets.push({ x: col.x + pad + size * BULLET_RADIUS, y: y + (size * LINE_HEIGHT) / 2, r: size * BULLET_RADIUS, color: line.bullet });
     }
