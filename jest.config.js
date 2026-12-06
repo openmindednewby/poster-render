@@ -5,6 +5,8 @@ module.exports = {
   maxWorkers: 4,
   roots: ['<rootDir>/src'],
   testMatch: ['**/*.test.ts'],
+  setupFiles: ['<rootDir>/src/testing/registerFonts.ts'],
+  snapshotResolver: '<rootDir>/snapshotResolver.js',
   collectCoverageFrom: [
     'src/**/*.ts',
     '!src/**/*.d.ts',

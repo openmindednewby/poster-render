@@ -1,11 +1,11 @@
 import { FONT_SETS, FormatId, LayoutId, PALETTES, render } from '../index';
-import { docFor } from '../testing/docs';
+import { docFor, withoutIncludes } from '../testing/docs';
 import { asPoster, fixtureImage, hexRgb, newCanvas, pixels } from '../testing/fixture';
 import { recordText, type DrawnText } from '../testing/drawnText';
 import type { FlierDoc, RowTheme } from '../types';
 
 const assets = { dancers: fixtureImage() };
-const withRows = (rows: RowTheme): FlierDoc => ({ ...docFor(LayoutId.PictureRight, FormatId.Story), rows });
+const withRows = (rows: RowTheme): FlierDoc => ({ ...withoutIncludes(docFor(LayoutId.PictureRight, FormatId.Story)), rows });
 const DISC_EDGE = 0.45;
 const texts = (doc: FlierDoc): DrawnText[] => {
   const canvas = newCanvas();

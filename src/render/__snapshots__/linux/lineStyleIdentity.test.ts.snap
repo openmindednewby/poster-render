@@ -1,0 +1,91 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`render without line styles with layout arch on desktop and no line style, draws the 0.4.0 pixels 1`] = `"6ec6ca3711df992e453712688cb115b1d181acb6909650d9cbefd4a8032873c7"`;
+
+exports[`render without line styles with layout arch on phone and no line style, draws the 0.4.0 pixels 1`] = `"66aecccdd7912514bc17c95891d65cef727ee79ca4d1262a2692993bbcbe2201"`;
+
+exports[`render without line styles with layout arch on post and no line style, draws the 0.4.0 pixels 1`] = `"faf475dc48b74dbb0242f13ce038fb60a83f3b9e75d0cb6ccbec7e2b2b85fe2d"`;
+
+exports[`render without line styles with layout arch on square and no line style, draws the 0.4.0 pixels 1`] = `"3291b4bc6532eb8c0942d454d19e4d4a4a8bc51e44b81b6926639204b9e89f0d"`;
+
+exports[`render without line styles with layout arch on story and no line style, draws the 0.4.0 pixels 1`] = `"f65395a4d8e5ac9805e579a0e9677e64c1429dcb1f27103735ff4dfc2ae7ce04"`;
+
+exports[`render without line styles with layout desktop-arch on desktop and no line style, draws the 0.4.0 pixels 1`] = `"f5e77024f4941abdd6f37fc4feaa44d94fc5957da9bc08bf9840c95c99728487"`;
+
+exports[`render without line styles with layout desktop-arch on phone and no line style, draws the 0.4.0 pixels 1`] = `"5ff06c6775a102b913711458e7fdc7352b4cf9af590ee0b28ae4b441fdab69b8"`;
+
+exports[`render without line styles with layout desktop-arch on post and no line style, draws the 0.4.0 pixels 1`] = `"c9cf71322a4684d3ae716a17688094531e8dcdfd1b58043477beba76207644cc"`;
+
+exports[`render without line styles with layout desktop-arch on square and no line style, draws the 0.4.0 pixels 1`] = `"015a037d6e509ef825db3eb829d710282808246e1f3132ba1d7048dedc8278b4"`;
+
+exports[`render without line styles with layout desktop-arch on story and no line style, draws the 0.4.0 pixels 1`] = `"6e32a9c793a661a41305f966ff429173e5caaf439d8686aa7365677c92b6f289"`;
+
+exports[`render without line styles with layout desktop-safe on desktop and no line style, draws the 0.4.0 pixels 1`] = `"36ffc7a723bfafc26a1880e07c0498c3df297ca722292137de46e8742a925ef0"`;
+
+exports[`render without line styles with layout desktop-safe on phone and no line style, draws the 0.4.0 pixels 1`] = `"ff1156b743666ae6b81f43baf99ca224d58ccaa573a24782fe5ef0f7211c6476"`;
+
+exports[`render without line styles with layout desktop-safe on post and no line style, draws the 0.4.0 pixels 1`] = `"8db993989352c8babb7ce18a644d7217e891b4d5621ef50a339699f8f24d23e1"`;
+
+exports[`render without line styles with layout desktop-safe on square and no line style, draws the 0.4.0 pixels 1`] = `"bf73cb852eb8afe7ad5dd4f24db85dfdb39ad251576634114f9532c80098dbda"`;
+
+exports[`render without line styles with layout desktop-safe on story and no line style, draws the 0.4.0 pixels 1`] = `"d83ee4c2bd7420c50927f01ba6abdfcbfc0332fdc44ad9dc521e3f06830239ab"`;
+
+exports[`render without line styles with layout list on desktop and no line style, draws the 0.4.0 pixels 1`] = `"5a87c10abcf7517449611fc0ab4313b69cfec3aca2bbf004e4d084c3adf51c8d"`;
+
+exports[`render without line styles with layout list on phone and no line style, draws the 0.4.0 pixels 1`] = `"178ed5e96ea5597b637c2c544811d1837ecfa62c47de1e1a4f3c06f22e55419b"`;
+
+exports[`render without line styles with layout list on post and no line style, draws the 0.4.0 pixels 1`] = `"8974b82430c73ed3084331777a3e7e23a21c987a481ae2320cae939b66c2d24d"`;
+
+exports[`render without line styles with layout list on square and no line style, draws the 0.4.0 pixels 1`] = `"da50c0651d6c8f1ae5be162485a666f827714c98cb79db7e928eae795a96873a"`;
+
+exports[`render without line styles with layout list on story and no line style, draws the 0.4.0 pixels 1`] = `"b93927be3ac9739a23196efcafcb74ecabfc773c56a3844f0cfdf5fd3ca41f12"`;
+
+exports[`render without line styles with layout phone-arch on desktop and no line style, draws the 0.4.0 pixels 1`] = `"152b553abe937883b6076997fa7aa2fd37ce4985b6066b4b1b263d38d835a8d5"`;
+
+exports[`render without line styles with layout phone-arch on phone and no line style, draws the 0.4.0 pixels 1`] = `"1cdb6df63d7ca0b37b59e6a6abd488b50bad31b89ba4bff76ea55f927c9092f1"`;
+
+exports[`render without line styles with layout phone-arch on post and no line style, draws the 0.4.0 pixels 1`] = `"f7b13b1856d3a598f0eeee68dd625d508365fc811a2048a1abecf7d9f077619a"`;
+
+exports[`render without line styles with layout phone-arch on square and no line style, draws the 0.4.0 pixels 1`] = `"988a2cb44071fac7d7882a78986ea0bcb7eb7d895a59181dc2e005cf039478ce"`;
+
+exports[`render without line styles with layout phone-arch on story and no line style, draws the 0.4.0 pixels 1`] = `"d5d65f2d85cfe273f13ab3d870eccafe250732d7245e75475531c6c8ab96c3dd"`;
+
+exports[`render without line styles with layout phone-clock-safe on desktop and no line style, draws the 0.4.0 pixels 1`] = `"d5688771db43708d295bf0d2a1a5a57536ba2cf59207ec010ac3586263a83fbb"`;
+
+exports[`render without line styles with layout phone-clock-safe on phone and no line style, draws the 0.4.0 pixels 1`] = `"b30b00e657e04d34f7d33b25ad283b8796a432303edd952c6d8efed8ba189e95"`;
+
+exports[`render without line styles with layout phone-clock-safe on post and no line style, draws the 0.4.0 pixels 1`] = `"72e418d77d17fa04b87114ae1604e011fdf321d7d68b4a700849d80ee706dc5d"`;
+
+exports[`render without line styles with layout phone-clock-safe on square and no line style, draws the 0.4.0 pixels 1`] = `"c076e80b6fc656f1700ca12e1b1b3738876140b505defba52693c88dc875226d"`;
+
+exports[`render without line styles with layout phone-clock-safe on story and no line style, draws the 0.4.0 pixels 1`] = `"0ab19a1ad0564b7e9a19363091e4cad6a6e3554f6d4b3ab4d234155a46795ac1"`;
+
+exports[`render without line styles with layout picture-bottom on desktop and no line style, draws the 0.4.0 pixels 1`] = `"52b8989c4b987921f6e40a4aacb1a213dd19c7dfb642341884c8d3f631e3212e"`;
+
+exports[`render without line styles with layout picture-bottom on phone and no line style, draws the 0.4.0 pixels 1`] = `"3850bab20047e1dca7fadfb725971ea33c1107ac5f4522d6e0021829f03f2ec1"`;
+
+exports[`render without line styles with layout picture-bottom on post and no line style, draws the 0.4.0 pixels 1`] = `"92710c6d7eb33ce34605df12a84869be53ed82497ec7a0ab7837ab6a7e05418e"`;
+
+exports[`render without line styles with layout picture-bottom on square and no line style, draws the 0.4.0 pixels 1`] = `"18bf24e7ef72f289b548bf28706843b165b43555f3e59433be9d219d2446712e"`;
+
+exports[`render without line styles with layout picture-bottom on story and no line style, draws the 0.4.0 pixels 1`] = `"80e21f683395e9e5594df077ad67f4e435d06780b528a9843f3eed8ee23a31d4"`;
+
+exports[`render without line styles with layout picture-left on desktop and no line style, draws the 0.4.0 pixels 1`] = `"f128f3c1be1bd7b612e442d2a79f4fb1bdfbbfd8e669fc540bd211f38b5c4711"`;
+
+exports[`render without line styles with layout picture-left on phone and no line style, draws the 0.4.0 pixels 1`] = `"0f12c276f7b118f79559a1a8a66f49795a9eb6772f6ea1b790088f4d9cee7f85"`;
+
+exports[`render without line styles with layout picture-left on post and no line style, draws the 0.4.0 pixels 1`] = `"091aab1ad4dd29d60b4d7a04268fcf8b702f8b31a4a97073b7919ccbac3604d4"`;
+
+exports[`render without line styles with layout picture-left on square and no line style, draws the 0.4.0 pixels 1`] = `"7ec6d1223a40f0ad8909cbe8fa6cd41549e966ae06dcb49490a5fde537ca3d8b"`;
+
+exports[`render without line styles with layout picture-left on story and no line style, draws the 0.4.0 pixels 1`] = `"1219603eb17b2098b66714c85d7d8ff2a597f83898869f87e0a8128b8217936e"`;
+
+exports[`render without line styles with layout picture-right on desktop and no line style, draws the 0.4.0 pixels 1`] = `"515b07f869d93ea0afdb0031b4275cff2e821a62c27373496bda5ca50d4a571e"`;
+
+exports[`render without line styles with layout picture-right on phone and no line style, draws the 0.4.0 pixels 1`] = `"dc290a63b496d96289a9d9336db052fe6a68577453c2cb1ee45f4e41ffc44089"`;
+
+exports[`render without line styles with layout picture-right on post and no line style, draws the 0.4.0 pixels 1`] = `"8f79dbc8ea293a92dcca895c4f94f7553addc585693c39c1b19815bf583fcc5f"`;
+
+exports[`render without line styles with layout picture-right on square and no line style, draws the 0.4.0 pixels 1`] = `"2081bb65ddc4f1775fb35d5b947bd1c9a743217ff0f048db1e1e73d55211ddf2"`;
+
+exports[`render without line styles with layout picture-right on story and no line style, draws the 0.4.0 pixels 1`] = `"ea95ea5334a30fed25c2a34ee20dc76cfa87cebd3a9a0e34e577cb4bf3632ab0"`;

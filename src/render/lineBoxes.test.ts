@@ -1,5 +1,5 @@
 import { FormatId, LayoutId, render, type Rect } from '../index';
-import { docFor } from '../testing/docs';
+import { docFor, withoutIncludes } from '../testing/docs';
 import { asPoster, fixtureImage, newCanvas } from '../testing/fixture';
 
 const assets = { dancers: fixtureImage() };
@@ -17,7 +17,7 @@ function unionOf(rects: readonly Rect[]): Rect | null {
 const sameRect = (a: Rect, b: Rect | null): boolean => b !== null && [a.x - b.x, a.y - b.y, a.w - b.w, a.h - b.h].every((d) => Math.abs(d) <= EDGE);
 
 function reportFor(layout: LayoutId): ReturnType<typeof render> {
-  return render(docFor(layout, FormatId.Story), assets, asPoster(newCanvas()));
+  return render(withoutIncludes(docFor(layout, FormatId.Story)), assets, asPoster(newCanvas()));
 }
 
 describe('render lineBoxes', () => {

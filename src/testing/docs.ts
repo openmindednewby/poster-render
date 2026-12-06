@@ -43,6 +43,13 @@ export function docFor(layout: LayoutId, format: FormatId): FlierDoc {
   };
 }
 
+/** The doc with no includes block, so its body fits the story column without reflowing to compact or wrapped rows. */
+export function withoutIncludes(doc: FlierDoc): FlierDoc {
+  const blocks = { ...doc.blocks };
+  delete blocks.includes;
+  return { ...doc, blocks };
+}
+
 export function withoutPicture(doc: FlierDoc): FlierDoc {
   const copy = { ...doc };
   delete copy.picture;

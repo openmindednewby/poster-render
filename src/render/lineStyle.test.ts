@@ -1,10 +1,10 @@
 import { FormatId, LayoutId, LineAlign, render, type FlierDoc, type LineStyle } from '../index';
-import { docFor } from '../testing/docs';
+import { docFor, withoutIncludes } from '../testing/docs';
 import { recordText, type DrawnText } from '../testing/drawnText';
 import { asPoster, fixtureImage, newCanvas } from '../testing/fixture';
 
 const assets = { dancers: fixtureImage() };
-const FOOTER = 'with Jimmy & Ismini';
+const FOOTER = 'Ismini';
 
 function drawn(doc: FlierDoc): DrawnText[] {
   const canvas = newCanvas();
@@ -12,8 +12,8 @@ function drawn(doc: FlierDoc): DrawnText[] {
 }
 
 function footerWith(style: LineStyle): DrawnText | undefined {
-  const doc = docFor(LayoutId.PictureRight, FormatId.Story);
-  return drawn({ ...doc, lineStyles: { footer: style } }).find((t) => t.text === FOOTER);
+  const doc = withoutIncludes(docFor(LayoutId.PictureRight, FormatId.Story));
+  return drawn({ ...doc, blocks: { ...doc.blocks, footer: FOOTER }, lineStyles: { footer: style } }).find((t) => t.text === FOOTER);
 }
 
 describe('render with lineStyles', () => {
