@@ -54,3 +54,14 @@ describe('render AC-20 social formats', () => {
     expect(Math.min(...texts.map((t) => t.size))).toBeGreaterThanOrEqual(floor - ROUNDING);
   });
 });
+
+describe('render AC-20 profile badge', () => {
+  it('with the example doc on the profile format, leaves the details out and keeps the titles', () => {
+    const { texts } = renderExample(FormatId.Profile);
+
+    const drawn = texts.map((t) => t.text.trim().toUpperCase());
+
+    expect(drawn).toContain('UPCOMING');
+    expect(drawn.some((t) => t.includes('BAILEMOS'))).toBe(false);
+  });
+});

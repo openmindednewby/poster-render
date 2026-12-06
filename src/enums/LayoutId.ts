@@ -8,4 +8,6 @@ export enum LayoutId {
   PhoneArch = 'phone-arch',
   DesktopSafe = 'desktop-safe',
   DesktopArch = 'desktop-arch',
+  CoverSafe = 'cover-safe',
+  ProfileBadge = 'profile-badge',
 }

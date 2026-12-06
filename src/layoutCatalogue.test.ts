@@ -17,10 +17,10 @@ describe('LAYOUT_CATALOGUE', () => {
 });
 
 describe('defaultLayoutFor', () => {
-  it('with each format, returns the D4 top scorer: E-A for posters, P-A for phone, D-A for desktop', () => {
+  it('with each format, returns the D4 top scorer: E-A for posters, P-A for phone, D-A for desktop, S-W for facebook, S-P for profile', () => {
     const defaults = Object.values(FormatId).map((f) => defaultLayoutFor(f));
 
-    expect(defaults).toEqual([LayoutId.PictureRight, LayoutId.PictureRight, LayoutId.PictureRight, LayoutId.PhoneClockSafe, LayoutId.DesktopSafe]);
+    expect(defaults).toEqual([LayoutId.PictureRight, LayoutId.PictureRight, LayoutId.PictureRight, LayoutId.PhoneClockSafe, LayoutId.DesktopSafe, LayoutId.CoverSafe, LayoutId.CoverSafe, LayoutId.ProfileBadge]);
   });
 
   it('with each format, returns a layout whose catalogue entry lists that format', () => {
