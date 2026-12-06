@@ -8,7 +8,7 @@ import { PaletteTone } from '../enums/PaletteTone';
 import { COLOUR_PATTERN } from '../colour';
 import { PictureAnchor } from '../enums/PictureAnchor';
 import type { JsonSchema } from './jsonSchemaTypes';
-import { lineStylesSchema, lineTiesSchema } from './lineStyleSchema';
+import { lineStylesSchema, lineTiesSchema, textShadowSchema } from './lineStyleSchema';
 import { headerTuningSchema, overlapSchema, rowsSchema } from './rowsSchema';
 
 const SHORT = 60;
@@ -116,6 +116,7 @@ export const flierDocSchema: JsonSchema = {
     },
     lineStyles: lineStylesSchema,
     lineTies: lineTiesSchema,
+    textShadow: textShadowSchema,
     rows: rowsSchema,
     bullets: { type: 'boolean' },
     sectionOrder: { type: 'array', maxItems: MAX_SECTIONS, items: { type: 'string', enum: Object.values(BodySection) } },

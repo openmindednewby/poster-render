@@ -13,6 +13,21 @@ const MAX_TIES = 12;
 const MAX_SPACE = 2;
 const WEIGHTS = [100, 200, 300, 400, 500, 600, 700, 800, 900];
 
+const MAX_SHADOW_EM = 1;
+
+export const textShadowSchema: JsonSchema = {
+  type: 'object',
+  required: ['color', 'opacity', 'blur', 'offsetX', 'offsetY'],
+  additionalProperties: false,
+  properties: {
+    color: { type: 'string', pattern: '^#[0-9a-fA-F]{6}$' },
+    opacity: { type: 'number', minimum: 0, maximum: 1 },
+    blur: { type: 'number', minimum: 0, maximum: MAX_SHADOW_EM },
+    offsetX: { type: 'number', minimum: -MAX_SHADOW_EM, maximum: MAX_SHADOW_EM },
+    offsetY: { type: 'number', minimum: -MAX_SHADOW_EM, maximum: MAX_SHADOW_EM },
+  },
+};
+
 const lineKey: JsonSchema = { type: 'string', pattern: LINE_KEY_PATTERN };
 
 const lineStyle: JsonSchema = {
@@ -29,6 +44,7 @@ const lineStyle: JsonSchema = {
     align: { type: 'string', enum: Object.values(LineAlign) },
     spaceAbove: { type: 'number', minimum: 0, maximum: MAX_SPACE },
     spaceBelow: { type: 'number', minimum: 0, maximum: MAX_SPACE },
+    shadow: textShadowSchema,
   },
 };
 

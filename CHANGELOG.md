@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.0
+
+- FLIER-SHADOW-1 "Text shadow on every flier text" (D-SHADOW-1): `TextShadow { color, opacity, blur, offsetX, offsetY }` (blur and offsets in em of the line size, 0-1 em, offsets -1 to 1), `FlierDoc.textShadow` for every text and `LineStyle.shadow` to override one line (`opacity: 0` = off). Drawn with the canvas shadow around each text and reset after it. Docs without a shadow render pixel-identical (existing snapshots unchanged).
+
 ## 0.16.0
 
 - KEFI-LAUNCH-KIT-1 "Getting started checklist" D-LK-1: optional `customPalette` { primary, accent, tone? } (#rrggbb, tone `light` default or `dark`) replaces the preset named by `palette`; grounds are tinted from primary, and ink, title (AA 4.5), accent and soft (AA 3) are pushed toward black or white until they meet WCAG AA on background, tint and card. New exports `customPalette`, `paletteOf`, `contrastRatio`, `PaletteTone`. Presets and their 88 snapshots are unchanged.

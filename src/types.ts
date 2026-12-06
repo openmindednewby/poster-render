@@ -92,6 +92,15 @@ export interface FlierDoc {
   rows?: RowTheme;
   sectionOrder?: BodySection[];
   bullets?: boolean;
+  textShadow?: TextShadow;
+}
+
+export interface TextShadow {
+  color: string;
+  opacity: number;
+  blur: number;
+  offsetX: number;
+  offsetY: number;
 }
 
 /** A text line path such as "title", "venue.1", "schedule.0.time" or "items.2.date" (see LINE_KEY_PATTERN). */
@@ -109,6 +118,7 @@ export interface LineStyle {
   align?: LineAlign;
   spaceAbove?: number;
   spaceBelow?: number;
+  shadow?: TextShadow;
 }
 
 /** Two lines drawn at one width (width) or one font size (size). */
@@ -162,6 +172,10 @@ export interface PosterContext {
   textBaseline: string;
   globalAlpha: number;
   letterSpacing?: string;
+  shadowColor?: string;
+  shadowBlur?: number;
+  shadowOffsetX?: number;
+  shadowOffsetY?: number;
   save(): void;
   restore(): void;
   fillRect(x: number, y: number, w: number, h: number): void;

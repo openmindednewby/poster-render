@@ -1,11 +1,12 @@
 import { LineTieKind } from '../enums/LineTieKind';
-import type { FlierDoc, LineStyle, LineTie } from '../types';
+import type { FlierDoc, LineStyle, LineTie, TextShadow } from '../types';
 import type { FlowLine } from './textFlow';
 
 export interface StyleContext {
   styles: Record<string, LineStyle | undefined>;
   width: Map<string, number>;
   size: Map<string, number>;
+  shadow?: TextShadow;
 }
 
 function tieIds(ties: LineTie[], kind: LineTieKind): Map<string, number> {
@@ -29,12 +30,20 @@ function tieIds(ties: LineTie[], kind: LineTieKind): Map<string, number> {
 /** The doc's line styles and tie ids, ready for the line makers. */
 export function styleContext(doc: FlierDoc): StyleContext {
   const ties = doc.lineTies ?? [];
-  return { styles: doc.lineStyles ?? {}, width: tieIds(ties, LineTieKind.Width), size: tieIds(ties, LineTieKind.Size) };
+  return { styles: doc.lineStyles ?? {}, width: tieIds(ties, LineTieKind.Width), size: tieIds(ties, LineTieKind.Size), shadow: doc.textShadow };
 }
 
-/** Applies the style and ties named by key; a line with neither comes back unchanged. */
+function withShadow(line: FlowLine, shadow: TextShadow | undefined): FlowLine {
+  return shadow === undefined || shadow.opacity <= 0 ? line : { ...line, shadow };
+}
+
+/** Applies the style, ties and shadow named by key; the line's own shadow overrides the doc-wide one. */
 export function styled(line: FlowLine, key: string, sc: StyleContext): FlowLine {
   const style = Object.hasOwn(sc.styles, key) ? sc.styles[key] : undefined;
+  return withShadow(styledLine(line, key, style, sc), style?.shadow ?? sc.shadow);
+}
+
+function styledLine(line: FlowLine, key: string, style: LineStyle | undefined, sc: StyleContext): FlowLine {
   const widthTie = sc.width.get(key);
   const sizeTie = sc.size.get(key);
   if (style === undefined && widthTie === undefined && sizeTie === undefined) {

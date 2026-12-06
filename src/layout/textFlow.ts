@@ -1,7 +1,8 @@
 import { LineAlign } from '../enums/LineAlign';
 import type { RowIcon } from '../enums/RowIcon';
-import type { FontSet, PosterContext, Rect } from '../types';
+import type { FontSet, PosterContext, Rect, TextShadow } from '../types';
 import { measure, measureCut, runsOf } from './lineRuns';
+import { shadowOp, type ShadowOp } from './textShadow';
 import { BULLET_INDENT, LINE_HEIGHT, groupBox, indented, sizeTable, type Measured, type SizeTable } from './lineSizes';
 
 export interface FlowLine {
@@ -25,6 +26,7 @@ export interface FlowLine {
   widthScale?: number;
   sizeScale?: number;
   tail?: { key: string; at: number };
+  shadow?: TextShadow;
 }
 
 export interface FlowGroup {
@@ -53,6 +55,7 @@ export interface TextOp {
   key?: string;
   runs?: { key: string; box: Rect }[];
   fixed?: boolean;
+  shadow?: ShadowOp;
 }
 
 export interface FlowResult {
@@ -288,6 +291,9 @@ export function flow(ctx: PosterContext, groups: FlowGroup[], zone: FlowZone, fo
     t.font = line ? fontOf(line, t.box.h / LINE_HEIGHT, fonts) : t.font;
     if (line?.spacing !== undefined) {
       t.spacing = `${line.spacing * (t.box.h / LINE_HEIGHT)}px`;
+    }
+    if (line?.shadow !== undefined) {
+      t.shadow = shadowOp(line.shadow, t.box.h / LINE_HEIGHT);
     }
   });
   return out;

@@ -27,7 +27,7 @@ describe('validateFlierDoc lineStyles and lineTies', () => {
     [{ footer: { italic: 'yes' } }, 'lineStyles.footer.italic: must be a boolean (got string)'],
     [{ footer: { letterSpacing: 1 } }, 'lineStyles.footer.letterSpacing: must be at most 0.5 (got 1)'],
     [{ footer: { align: 'justify' } }, 'lineStyles.footer.align: must be one of left, center, right (got "justify")'],
-    [{ footer: { shadow: 2 } }, 'lineStyles.footer.shadow: is not allowed'],
+    [{ footer: { glow: 2 } }, 'lineStyles.footer.glow: is not allowed'],
     [{ 'venue.3': {} }, 'lineStyles.venue.3: is not allowed'],
   ])('with lineStyles %j, reports %s', (lineStyles, message) => {
     const errors = errorsOf({ lineStyles });

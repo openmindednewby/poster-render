@@ -1,0 +1,3 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`render with textShadow with a flier-wide shadow on picture-right story, draws the shadowed pixels 1`] = `"014b944f1fb8f0668fde783969fc39b0e7546f819a864d24706b68cc16b8e2c6"`;

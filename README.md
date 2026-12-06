@@ -62,6 +62,7 @@ doc = sameSize(doc, 'venue.1', 'footer');
 - When rows are set on one line (compact), the merged row takes the style of `schedule.N.label` / `prices.N.amount`.
 - A width tie grows the narrower line to the wider one, capped at the column; a size tie takes the larger size where both still fit. Ties act inside one text zone (header, body or a flank).
 - A doc without `lineStyles` and `lineTies` renders exactly as before.
+- Text shadow: `textShadow: { color: '#000000', opacity: 0.5, blur: 0.1, offsetX: 0.04, offsetY: 0.06 }` on the doc shadows every text; `lineStyles[key].shadow` overrides it for one line (`opacity: 0` turns it off). Blur and offsets are em of the line size; a doc without a shadow renders exactly as before.
 
 ## Schema version policy
 

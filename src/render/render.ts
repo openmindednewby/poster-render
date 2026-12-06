@@ -13,6 +13,7 @@ import { roleOrder } from './roleOrder';
 import { placePicture, reachPicture, stepRules } from './overlap';
 import { pictureRegion } from './regions';
 import { drawRowIcon } from './rowIcons';
+import { clearShadow, setShadow } from './textShadow';
 import type { FlierDoc, PosterAssets, PosterCanvas, PosterContext, PosterImage, Rect, RenderReport } from '../types';
 
 const BASE = 1080;
@@ -91,9 +92,15 @@ function drawMarks(ctx: PosterContext, f: FlowResult, radius: number): void {
     if (t.spacing !== undefined) {
       ctx.letterSpacing = t.spacing;
     }
+    if (t.shadow !== undefined) {
+      setShadow(ctx, t.shadow);
+    }
     ctx.fillText(t.text, t.box.x, t.box.y);
     if (t.spacing !== undefined) {
       ctx.letterSpacing = NO_SPACING;
+    }
+    if (t.shadow !== undefined) {
+      clearShadow(ctx);
     }
   });
 }
