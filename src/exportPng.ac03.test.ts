@@ -14,7 +14,7 @@ describe('exportPng AC-03 formats', () => {
     const bytes = new DataView(await blob.arrayBuffer());
     expect(blob.type).toBe('image/png');
     expect(PNG_SIGNATURE.map((_, i) => bytes.getUint8(i))).toEqual(PNG_SIGNATURE);
-    expect({ width: bytes.getUint32(16), height: bytes.getUint32(20) }).toEqual(FORMAT_SIZES[format]);
+    expect({ width: bytes.getUint32(16), height: bytes.getUint32(20) }).toEqual({ width: FORMAT_SIZES[format].width, height: FORMAT_SIZES[format].height });
   });
 
   it('with a canvas that returns a non-PNG data URL, throws a readable error', () => {

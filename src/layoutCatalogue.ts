@@ -21,6 +21,8 @@ export const LAYOUT_CATALOGUE: readonly LayoutCatalogueEntry[] = [
   { id: LayoutId.PhoneArch, designId: 'P-B', label: 'Phone arch', description: 'Lock-screen wallpaper: titles at the top, details under them, the picture in an arch at the bottom.', formats: [FormatId.Phone] },
   { id: LayoutId.DesktopSafe, designId: 'D-A', label: 'Desktop, icons clear', description: 'Desktop wallpaper: text on the left clear of desktop icons and the taskbar, the picture on the right.', formats: [FormatId.Desktop] },
   { id: LayoutId.DesktopArch, designId: 'D-B', label: 'Desktop arch', description: 'Desktop wallpaper: titles left, the picture in a centred arch, details right.', formats: [FormatId.Desktop] },
+  { id: LayoutId.CoverSafe, designId: 'S-W', label: 'Cover, safe centre', description: 'Facebook cover or event image: titles and details inside the centre the platform never crops, the picture beside them.', formats: [FormatId.FbCover, FormatId.FbEvent] },
+  { id: LayoutId.ProfileBadge, designId: 'S-P', label: 'Profile badge', description: 'Round profile picture: titles inside the circle, the picture under them; details are left out.', formats: [FormatId.Profile] },
 ];
 
 const DEFAULTS: Readonly<Record<FormatId, LayoutId>> = {
@@ -29,9 +31,12 @@ const DEFAULTS: Readonly<Record<FormatId, LayoutId>> = {
   [FormatId.Square]: LayoutId.PictureRight,
   [FormatId.Phone]: LayoutId.PhoneClockSafe,
   [FormatId.Desktop]: LayoutId.DesktopSafe,
+  [FormatId.FbCover]: LayoutId.CoverSafe,
+  [FormatId.FbEvent]: LayoutId.CoverSafe,
+  [FormatId.Profile]: LayoutId.ProfileBadge,
 };
 
-/** The default layout for a format (D4 "Layouts: keep all"): E-A "Picture right" for posters, P-A "Phone, clock clear", D-A "Desktop, icons clear". */
+/** The default layout for a format (D4 "Layouts: keep all"): E-A for posters, P-A for phone, D-A for desktop, S-W "Cover, safe centre" for FB cover and event, S-P "Profile badge" for profile. */
 export function defaultLayoutFor(format: FormatId): LayoutId {
   return DEFAULTS[format];
 }

@@ -1,11 +1,12 @@
-import { PALETTES, render } from '../index';
+import { LayoutId, PALETTES, render } from '../index';
 import { COMBOS, docFor } from '../testing/docs';
 import { asPoster, fixtureImage, hexRgb, newCanvas, pixels } from '../testing/fixture';
 
 const SAMPLE_OFFSET = 0.4;
+const WITH_DETAILS = COMBOS.filter(([layout]) => layout !== LayoutId.ProfileBadge);
 
 describe('render venue pin', () => {
-  it.each(COMBOS)('with layout %s on format %s and a venue, draws the accent pin disc beside the venue', (layout, format) => {
+  it.each(WITH_DETAILS)('with layout %s on format %s and a venue, draws the accent pin disc beside the venue', (layout, format) => {
     const doc = docFor(layout, format);
     const canvas = newCanvas();
 

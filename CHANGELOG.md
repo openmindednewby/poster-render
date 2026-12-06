@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.0
+
+- KEFI-LAUNCH-KIT-1 "Getting started checklist" T1: social formats `fb-cover` 1640x624, `fb-event` 1920x1005 and `profile` 320x320; `FormatSize.safe` (FB cover 820x312 centred, profile the square inside the round crop). New layouts `cover-safe` (titles and details inside the safe centre, picture beside them; default for both Facebook formats) and `profile-badge` (titles only inside the circle, picture under them; default for `profile`). A layout with an empty body region draws no body. Existing sizes, layouts and their 45 snapshots are unchanged.
+
 ## 0.14.2
 
 - FLIER-SIZE-1 "Line size jumps at 101%": sizeScale multiplies the line's fitted size, so 100% to 101% is a 1% change (first published here; 0.14.1 never reached npm).

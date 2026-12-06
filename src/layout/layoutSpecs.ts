@@ -27,6 +27,9 @@ const ARCH_PIC: Frac = [0.22, 0.42, 0.56, 0.58];
 const PHONE_ARCH_PIC: Frac = [0.2, 0.47, 0.6, 0.53];
 const DESK_ARCH_PIC: Frac = [0.355, 0.07, 0.32, 0.93];
 
+const COVER_LANDSCAPE: LayoutSpec = { header: [0.26, 0.26, 0.33, 0.18], body: [0.26, 0.45, 0.33, 0.29], picture: [0.6, 0.2, 0.15, 0.8], alignX: 0.5 };
+const PROFILE: LayoutSpec = { header: [0.16, 0.16, 0.68, 0.22], body: [0.5, 0.41, 0, 0], picture: [0.17, 0.41, 0.66, 0.59], alignX: 0.5 };
+
 const ARCH_LANDSCAPE: LayoutSpec = {
   header: [0.04, 0.06, 0.3, 0.5],
   body: [0.04, 0.58, 0.3, 0.36],
@@ -57,6 +60,11 @@ export const LAYOUT_SPECS: Partial<Record<LayoutId, OrientedSpec>> = {
     portrait: { header: [0.08, 0.06, 0.84, 0.2], body: [0.08, 0.27, 0.84, 0.2], picture: [0.14, 0.48, 0.72, 0.52], alignX: 0.5, arch: 0.05 },
     landscape: { header: [0.07, 0.3, 0.26, 0.45], body: [0.7, 0.25, 0.27, 0.65], picture: DESK_ARCH_PIC, alignX: 0.5, logo: [0.86, 0.03, 0.11, 0.18], arch: 0.05 },
   },
+  [LayoutId.CoverSafe]: {
+    portrait: { header: [0.08, 0.06, 0.84, 0.24], body: [0.08, 0.31, 0.36, 0.6], picture: [0.46, 0.38, 0.54, 0.62], alignX: 0.5 },
+    landscape: COVER_LANDSCAPE,
+  },
+  [LayoutId.ProfileBadge]: { portrait: PROFILE, landscape: PROFILE },
 };
 
 const r = Math.round;
