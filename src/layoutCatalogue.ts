@@ -36,7 +36,7 @@ const DEFAULTS: Readonly<Record<FormatId, LayoutId>> = {
   [FormatId.Profile]: LayoutId.ProfileBadge,
 };
 
-/** The default layout for a format (D4 "Layouts: keep all"): E-A "Picture right" for posters, P-A "Phone, clock clear", D-A "Desktop, icons clear". */
+/** The default layout for a format (D4 "Layouts: keep all"): E-A for posters, P-A for phone, D-A for desktop, S-W "Cover, safe centre" for FB cover and event, S-P "Profile badge" for profile. */
 export function defaultLayoutFor(format: FormatId): LayoutId {
   return DEFAULTS[format];
 }
