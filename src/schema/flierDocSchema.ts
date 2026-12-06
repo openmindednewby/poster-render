@@ -4,6 +4,8 @@ import { FontSetId } from '../enums/FontSetId';
 import { FormatId } from '../enums/FormatId';
 import { LayoutId } from '../enums/LayoutId';
 import { PaletteId } from '../enums/PaletteId';
+import { PaletteTone } from '../enums/PaletteTone';
+import { COLOUR_PATTERN } from '../colour';
 import { PictureAnchor } from '../enums/PictureAnchor';
 import type { JsonSchema } from './jsonSchemaTypes';
 import { lineStylesSchema, lineTiesSchema } from './lineStyleSchema';
@@ -78,6 +80,16 @@ export const flierDocSchema: JsonSchema = {
     format: { type: 'string', enum: Object.values(FormatId) },
     layout: { type: 'string', enum: Object.values(LayoutId) },
     palette: { type: 'string', enum: Object.values(PaletteId) },
+    customPalette: {
+      type: 'object',
+      required: ['primary', 'accent'],
+      additionalProperties: false,
+      properties: {
+        primary: { type: 'string', pattern: COLOUR_PATTERN },
+        accent: { type: 'string', pattern: COLOUR_PATTERN },
+        tone: { type: 'string', enum: Object.values(PaletteTone) },
+      },
+    },
     fonts: { type: 'string', enum: Object.values(FontSetId) },
     background: { type: 'string', enum: Object.values(BackgroundStyle) },
     picture: {
