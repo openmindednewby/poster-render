@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.2
+
+- FLIER-SIZE-1 "Line size jumps at 101%": sizeScale multiplies the line's fitted size, so 100% to 101% is a 1% change (first published here; 0.14.1 never reached npm).
+- POSTER-LINUX-1 "poster-render tests pass on Linux CI": the suite registers bundled OFL theme fonts and passes on Linux and Windows, so the release builds through GitHub Actions trusted publishing.
+
 ## 0.13.1
 
 - D-SPACE-1 "Space above/below applies per item": a wrapped line keeps `spaceAbove` on its first part and `spaceBelow` on its last, so a wrapped includes item's own lines stay tight.
