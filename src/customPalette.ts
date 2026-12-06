@@ -1,6 +1,7 @@
-import { contrastRatio, mix } from './colour';
+import { COLOUR_PATTERN, contrastRatio, mix } from './colour';
 import { PaletteTone } from './enums/PaletteTone';
 import { PALETTES } from './palettes';
+import { FlierDocError } from './schema/validateFlierDoc';
 import type { CustomPalette, FlierDoc, Palette } from './types';
 
 const AA_TEXT = 4.5;
@@ -37,8 +38,18 @@ function readable(colour: string, grounds: Grounds, input: { away: string; min: 
   return steps.find((c) => worst(c) >= input.min) ?? input.away;
 }
 
-/** Derives a full palette from a primary and an accent: grounds tinted by primary, ink, title, accent and soft pushed until they meet WCAG AA. */
+const COLOUR = new RegExp(COLOUR_PATTERN);
+
+function assertColours(spec: CustomPalette): void {
+  const errors = (['primary', 'accent'] as const).filter((field) => !COLOUR.test(spec[field])).map((field) => `customPalette.${field} must be a #rrggbb colour`);
+  if (errors.length > 0) {
+    throw new FlierDocError(errors);
+  }
+}
+
+/** Derives a full palette from a primary and an accent: grounds tinted by primary, ink, title, accent and soft pushed until they meet WCAG AA; throws FlierDocError on a colour that is not #rrggbb. */
 export function customPalette(spec: CustomPalette): Palette {
+  assertColours(spec);
   const tone = spec.tone ?? PaletteTone.Light;
   const grounds = groundsOf(spec.primary, tone);
   const away = tone === PaletteTone.Dark ? WHITE : BLACK;
