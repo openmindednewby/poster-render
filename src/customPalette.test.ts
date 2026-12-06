@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { contrastRatio } from './colour';
 import { customPalette, paletteOf } from './customPalette';
-import { FormatId, LayoutId, PALETTES, PaletteId, PaletteTone, render, validateFlierDoc } from './index';
+import { FlierDocError, FormatId, LayoutId, PALETTES, PaletteId, PaletteTone, render, validateFlierDoc } from './index';
 import { docFor } from './testing/docs';
 import { asPoster, fixtureImage, newCanvas, pixels } from './testing/fixture';
 import type { Palette } from './types';
@@ -63,9 +63,28 @@ describe('customPalette', () => {
   });
 });
 
+describe('customPalette input', () => {
+  it.each([
+    ['primary', { primary: 'teal', accent: '#f2b33d' }],
+    ['accent', { primary: '#1d6b5f', accent: '#f2b33' }],
+  ])('with a %s that is not #rrggbb, throws FlierDocError naming the field', (field, spec) => {
+    const act = (): Palette => customPalette(spec);
+
+    expect(act).toThrow(new FlierDocError([`customPalette.${field} must be a #rrggbb colour`]));
+  });
+
+  it('with a doc whose custom primary is not #rrggbb, paletteOf throws FlierDocError', () => {
+    const doc = { ...docFor(LayoutId.PictureRight, FormatId.Story), customPalette: { primary: 'red', accent: '#f2b33d' } };
+
+    const act = (): Palette => paletteOf(doc);
+
+    expect(act).toThrow(FlierDocError);
+  });
+});
+
 describe('paletteOf', () => {
   it('with no custom palette, returns the preset', () => {
-    const doc = docFor(LayoutId.PictureRight, FormatId.Story);
+    const doc = { ...docFor(LayoutId.PictureRight, FormatId.Story), palette: PaletteId.Sand };
 
     const palette = paletteOf(doc);
 
