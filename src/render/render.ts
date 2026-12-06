@@ -4,7 +4,7 @@ import { FONT_SETS } from '../fontSets';
 import { FORMAT_SIZES } from '../formats';
 import { placeContain, type LayoutGeometry } from '../layout/geometry';
 import type { FlowResult } from '../layout/textFlow';
-import { PALETTES } from '../palettes';
+import { paletteOf } from '../customPalette';
 import { FlierDocError, missingAssets, validateFlierDoc } from '../schema/validateFlierDoc';
 import { fitToFloor, type FittedText } from './fitToFloor';
 import { lineBoxesOf } from './lineBoxesOf';
@@ -178,7 +178,7 @@ export function render(input: unknown, assets: PosterAssets, canvas: PosterCanva
   if (!ctx) {
     throw new Error('poster-render: the canvas has no 2d context');
   }
-  const palette = PALETTES[doc.palette];
+  const palette = paletteOf(doc);
   const fitted = fitToFloor(ctx, { doc, palette, fonts: FONT_SETS[doc.fonts], width, height });
   const { geo, head, body, sides } = fitted;
   const { image, region, picture } = placeOnPage(doc, assets, fitted, { width, height, u: Math.min(width, height) / BASE });

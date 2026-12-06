@@ -6,6 +6,7 @@ import type { LayoutId } from './enums/LayoutId';
 import type { LineAlign } from './enums/LineAlign';
 import type { LineTieKind } from './enums/LineTieKind';
 import type { PaletteId } from './enums/PaletteId';
+import type { PaletteTone } from './enums/PaletteTone';
 import type { PictureAnchor } from './enums/PictureAnchor';
 import type { RowIcon } from './enums/RowIcon';
 
@@ -78,6 +79,7 @@ export interface FlierDoc {
   format: FormatId;
   layout: LayoutId;
   palette: PaletteId;
+  customPalette?: CustomPalette;
   fonts: FontSetId;
   background: BackgroundStyle;
   picture?: PictureSlot;
@@ -195,6 +197,13 @@ export interface RenderReport {
   backdrop: Rect | null;
   sectionOrder: BodySection[];
   roleOrder: string[];
+}
+
+/** Caller colours (#rrggbb) that replace the preset palette; the rest is derived to meet WCAG AA. tone defaults to light. */
+export interface CustomPalette {
+  primary: string;
+  accent: string;
+  tone?: PaletteTone;
 }
 
 export interface Palette {
